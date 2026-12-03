@@ -30,8 +30,14 @@ export default async function handler(req, res) {
             }
         );
 
-        const data = await r.json();
-        const texto = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No pude responder, intenta de nuevo.';
+       const data = await r.json();
+
+if (!r.ok) {
+    console.error('Error Gemini:', JSON.stringify(data));
+    return res.status(200).json({ respuesta: 'Error de Gemini: ' + (data.error?.message || r.status) });
+}
+
+const texto = data.candidates?.[0]?.content?.parts?.[0]?.text || 'No pude responder, intenta de nuevo.';
         res.status(200).json({ respuesta: texto });
     } catch (err) {
         res.status(500).json({ error: 'Error del servidor' });
