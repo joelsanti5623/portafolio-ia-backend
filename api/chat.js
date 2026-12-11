@@ -7,8 +7,9 @@ const ORIGENES_PERMITIDOS = [
 
 // Modelos en orden de prioridad: si el primero falla, prueba el siguiente
 const MODELOS = [
-    'gemini-2.5-flash',
-    'gemini-2.0-flash'
+    'gemini-3.8-flash',
+    'gemini-3.7-flash',
+    'gemini-3.6-flash'
 ];
 
 const SYSTEM_PROMPT = 'Eres el asistente del portafolio de Joel Santiago Carreño Vargas, estudiante de desarrollo web en Campuslands (San Gil, Santander). Sabe HTML, CSS, JavaScript, Python y MySQL. Responde corto, en español y con tono amable. Si te preguntan algo que no tiene que ver con Joel o su portafolio, di que solo puedes hablar de eso.';
